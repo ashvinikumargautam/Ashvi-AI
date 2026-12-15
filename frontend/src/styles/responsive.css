@@ -1,0 +1,139 @@
+.menu-button,
+.close-sidebar {
+  display: none;
+}
+
+.backdrop {
+  display: none;
+}
+
+@media(max-width:760px) {
+
+  .sidebar {
+    position: fixed;
+    left: 0;
+    top: 0;
+    transform: translateX(-100%);
+    transition: transform .25s ease;
+    box-shadow: 15px 0 50px #0007;
+  }
+
+  .sidebar.sidebar-open {
+    transform: translateX(0);
+  }
+
+  .close-sidebar,
+  .menu-button {
+    display: grid;
+    place-items: center;
+    border: 0;
+    background: transparent;
+    color: #a4afc1;
+  }
+
+  .close-sidebar {
+    margin-left: auto;
+  }
+
+  .backdrop {
+    display: block;
+    position: fixed;
+    inset: 0;
+    background: #0009;
+    border: 0;
+    z-index: 4;
+  }
+
+  .topbar {
+    padding: 0 17px;
+    height: 60px;
+    flex-basis: 60px;
+  }
+
+  .crumb {
+    gap: 8px;
+  }
+
+  .topbar-right {
+    gap: 8px;
+  }
+
+  .conversation {
+    padding: 35px 18px 15px;
+  }
+
+  .welcome {
+    margin: 0 auto;
+  }
+
+  .welcome-copy {
+    font-size: 12px;
+    margin-bottom: 27px;
+  }
+
+  .suggestions {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+
+  .suggestion {
+    min-height: 85px;
+    padding: 12px 14px;
+  }
+
+  .suggestion-icon {
+    margin-bottom: 5px;
+  }
+
+  .suggestion small {
+    max-width: 85%;
+  }
+
+  .composer-area {
+    padding: 8px 13px 15px;
+  }
+
+  .conversation.has-messages {
+    padding-top: 25px;
+  }
+
+  .history-delete {
+    opacity: 1;
+  }
+
+}
+
+@media(max-width:420px) {
+
+  .crumb {
+    font-size: 11px;
+    gap: 5px;
+  }
+
+  .status {
+    font-size: 10px;
+    padding: 6px 8px;
+  }
+
+  .top-avatar {
+    width: 29px;
+    height: 29px;
+  }
+
+  h1 {
+    letter-spacing: -1.5px;
+  }
+
+  .composer-bottom > span {
+    font-size: 0;
+  }
+
+  .composer-bottom kbd {
+    font-size: 10px;
+  }
+
+  .profile-modal {
+    padding: 22px;
+  }
+
+}

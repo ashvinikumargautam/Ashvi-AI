@@ -1,0 +1,342 @@
+
+/* ==========================================
+   PROJECT IMPACT ANALYSIS
+========================================== */
+.project-impact-page {
+    min-height: 0;
+    height: auto;
+    overflow-y: auto;
+    overflow-x: hidden;
+    padding-bottom: 60px;
+}
+
+.project-impact-page {
+    width: 100%;
+    max-width: 1250px;
+    margin: 0 auto;
+    padding: 35px 32px 60px;
+    color: #e8edf7;
+    animation: impactFadeIn 0.35s ease;
+}
+
+@keyframes impactFadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* HEADER */
+
+.project-impact-header {
+    margin-bottom: 30px;
+}
+
+.project-impact-header h1 {
+    font-size: clamp(26px, 3vw, 36px);
+    font-weight: 750;
+    letter-spacing: -1.2px;
+    margin-bottom: 10px;
+    color: #f5f7ff;
+}
+
+.project-impact-header p {
+    color: #929db2;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+/* SELECTION PANEL */
+
+.impact-selection-panel {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px;
+    padding: 26px;
+    margin-bottom: 30px;
+    background: linear-gradient(
+        145deg,
+        rgba(25, 34, 52, 0.95),
+        rgba(15, 22, 36, 0.95)
+    );
+    border: 1px solid rgba(130, 155, 190, 0.15);
+    border-radius: 18px;
+    box-shadow: 0 12px 35px rgba(0, 0, 0, 0.18);
+}
+
+.impact-field {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    min-width: 0;
+}
+
+.impact-field label {
+    color: #aab7cb;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.impact-field select {
+    width: 100%;
+    height: 46px;
+    padding: 0 14px;
+    color: #e8edf7;
+    background: #101827;
+    border: 1px solid #34435b;
+    border-radius: 9px;
+    outline: none;
+    font-size: 13px;
+    cursor: pointer;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.impact-field select:hover {
+    border-color: #6386a9;
+}
+
+.impact-field select:focus {
+    border-color: #36c9bd;
+    box-shadow: 0 0 0 3px rgba(54, 201, 189, 0.12);
+}
+
+.impact-field select option {
+    color: #e8edf7;
+    background: #101827;
+}
+
+/* ANALYZE BUTTON */
+
+.impact-analyze-button {
+    align-self: end;
+    height: 46px;
+    padding: 0 24px;
+    color: #061b1c;
+    background: linear-gradient(135deg, #42dfc9, #22b8ae);
+    border: none;
+    border-radius: 9px;
+    font-size: 14px;
+    font-weight: 750;
+    cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.2s, opacity 0.2s;
+}
+
+.impact-analyze-button:hover:not(:disabled) {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 22px rgba(42, 205, 190, 0.2);
+}
+
+.impact-analyze-button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+/* MESSAGES */
+
+.impact-message {
+    padding: 22px;
+    margin: 20px 0;
+    color: #aebbd0;
+    background: rgba(24, 35, 53, 0.8);
+    border: 1px solid rgba(130, 155, 190, 0.13);
+    border-radius: 12px;
+    font-size: 14px;
+}
+
+.impact-error {
+    padding: 15px 18px;
+    margin: 20px 0;
+    color: #ff9caa;
+    background: rgba(160, 40, 65, 0.12);
+    border: 1px solid rgba(255, 90, 120, 0.25);
+    border-radius: 10px;
+    font-size: 14px;
+}
+
+/* RESULTS */
+
+.impact-results {
+    margin-top: 30px;
+}
+
+.impact-summary {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+    margin-bottom: 35px;
+}
+
+.impact-stat {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    min-width: 0;
+    padding: 23px;
+    background: linear-gradient(
+        145deg,
+        rgba(27, 39, 59, 0.95),
+        rgba(17, 25, 40, 0.95)
+    );
+    border: 1px solid rgba(130, 155, 190, 0.15);
+    border-radius: 15px;
+    transition: transform 0.2s, border-color 0.2s;
+}
+
+.impact-stat:hover {
+    transform: translateY(-3px);
+    border-color: rgba(54, 201, 189, 0.4);
+}
+
+.impact-stat span {
+    color: #99a8bd;
+    font-size: 13px;
+    font-weight: 550;
+}
+
+.impact-stat strong {
+    color: #f3f7ff;
+    font-size: 25px;
+    font-weight: 750;
+    overflow-wrap: anywhere;
+}
+
+.impact-stat:last-child strong {
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+/* AFFECTED FILES */
+
+.impact-results > h2 {
+    margin-bottom: 20px;
+    color: #f0f4fc;
+    font-size: 21px;
+    font-weight: 700;
+}
+
+.impact-file-card {
+    padding: 22px;
+    margin-bottom: 16px;
+    background: rgba(21, 31, 48, 0.92);
+    border: 1px solid rgba(130, 155, 190, 0.14);
+    border-radius: 14px;
+    transition: border-color 0.2s, transform 0.2s;
+}
+
+.impact-file-card:hover {
+    border-color: rgba(54, 201, 189, 0.35);
+    transform: translateY(-2px);
+}
+
+.impact-file-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    flex-wrap: wrap;
+    margin-bottom: 20px;
+}
+
+.impact-file-header strong {
+    color: #e9f3ff;
+    font-size: 14px;
+    overflow-wrap: anywhere;
+}
+
+.impact-file-header span {
+    padding: 6px 12px;
+    color: #55dfce;
+    background: rgba(54, 201, 189, 0.1);
+    border: 1px solid rgba(54, 201, 189, 0.2);
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 650;
+    white-space: nowrap;
+}
+
+/* DEPENDENCY CHAINS */
+
+.dependency-chains {
+    padding-top: 17px;
+    border-top: 1px solid rgba(130, 155, 190, 0.13);
+}
+
+.dependency-chains h4 {
+    margin-bottom: 13px;
+    color: #98a9c0;
+    font-size: 12px;
+    font-weight: 650;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+}
+
+.dependency-chain {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 7px;
+    padding: 12px 14px;
+    margin-bottom: 9px;
+    color: #cbd8e9;
+    background: rgba(8, 15, 27, 0.65);
+    border: 1px solid rgba(130, 155, 190, 0.1);
+    border-radius: 9px;
+    font-size: 12px;
+    line-height: 1.8;
+    overflow-wrap: anywhere;
+}
+
+.dependency-chain b {
+    color: #36c9bd;
+    font-size: 16px;
+}
+
+/* RESPONSIVE DESIGN */
+
+@media (max-width: 850px) {
+    .project-impact-page {
+        padding: 25px 20px 45px;
+    }
+
+    .impact-summary {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 600px) {
+    .project-impact-page {
+        padding: 20px 14px 35px;
+    }
+
+    .impact-selection-panel {
+        grid-template-columns: 1fr;
+        padding: 19px;
+        gap: 18px;
+    }
+
+    .impact-summary {
+        grid-template-columns: 1fr;
+        gap: 12px;
+    }
+
+    .impact-stat {
+        padding: 18px;
+    }
+
+    .impact-file-card {
+        padding: 17px;
+    }
+
+    .impact-file-header {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .dependency-chain {
+        font-size: 11px;
+    }
+}

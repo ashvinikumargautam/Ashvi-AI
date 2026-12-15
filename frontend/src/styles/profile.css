@@ -1,0 +1,136 @@
+.profile-modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: #000b;
+  backdrop-filter: blur(7px);
+}
+
+.profile-modal {
+  width: 100%;
+  max-width: 420px;
+  padding: 28px;
+  border: 1px solid #344353;
+  border-radius: 16px;
+  background: #111a27;
+  box-shadow: 0 20px 80px #0008;
+  animation: modalAppear .2s ease;
+}
+
+.profile-modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 25px;
+}
+
+.profile-modal-header h2 {
+  font: 700 21px Manrope,sans-serif;
+  margin: 0;
+  color: #f1f5fa;
+}
+
+.profile-close {
+  border: 0;
+  background: transparent;
+  color: #aab8c8;
+  font-size: 19px;
+  cursor: pointer;
+}
+
+.profile-close:hover {
+  color: #77d8d0;
+}
+
+.profile-large-avatar {
+  width: 75px;
+  height: 75px;
+  display: grid;
+  place-items: center;
+  margin: 0 auto 12px;
+  border-radius: 50%;
+  background: #24434c;
+  color: #9be5dc;
+  font-size: 30px;
+  font-weight: 700;
+}
+
+.profile-email {
+  text-align: center;
+  color: #91a0b3;
+  font-size: 12px;
+  margin-bottom: 25px;
+}
+
+.profile-modal form label {
+  display: block;
+  margin: 15px 0 8px;
+  color: #c3d0dd;
+  font-size: 12px;
+}
+
+.profile-modal form input {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #344353;
+  border-radius: 8px;
+  background: #0c1420;
+  color: white;
+  outline: none;
+  font-size: 13px;
+}
+
+.profile-modal form input:focus {
+  border-color: #72d8cf;
+}
+
+.profile-modal form input:disabled {
+  opacity: .6;
+  cursor: not-allowed;
+}
+
+.profile-save {
+  width: 100%;
+  padding: 12px;
+  margin-top: 22px;
+  border: 0;
+  border-radius: 8px;
+  background: #77d8d0;
+  color: #09191b;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.profile-save:hover {
+  background: #91e8df;
+}
+
+.profile-save:disabled {
+  opacity: .6;
+  cursor: not-allowed;
+}
+
+.profile-error,
+.profile-success {
+  padding: 10px;
+  margin-top: 14px;
+  border-radius: 7px;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.profile-error {
+  background: #391d29;
+  border: 1px solid #813f4b;
+  color: #ffb4bd;
+}
+
+.profile-success {
+  background: #143329;
+  border: 1px solid #306d5e;
+  color: #91e6c5;
+}

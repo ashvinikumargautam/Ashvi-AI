@@ -1,0 +1,159 @@
+/* =========================================
+   ASHVI AI - GLOBAL BASE STYLES
+========================================= */
+
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap');
+
+:root {
+    font-family: 'DM Sans', sans-serif;
+
+    color: #e9edf5;
+    background: #090e18;
+
+    font-synthesis: none;
+    text-rendering: optimizeLegibility;
+
+    --bg-main: #090e18;
+    --bg-sidebar: #0d121d;
+    --bg-card: #121c2a;
+
+    --border: #202938;
+
+    --text-primary: #e9edf5;
+    --text-secondary: #91a0b3;
+
+    --accent: #82d9d2;
+    --accent-dark: #142b36;
+}
+
+/* RESET */
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+    width: 100%;
+    height: 100%;
+    min-height: 100%;
+    margin: 0;
+    padding: 0;
+}
+
+html,
+body {
+    overflow: hidden;
+}
+
+body {
+    min-width: 320px;
+    background: var(--bg-main);
+    color: var(--text-primary);
+    font-family: 'DM Sans', sans-serif;
+}
+
+/* MAIN APPLICATION */
+
+.ashvi-app {
+    display: flex;
+    width: 100%;
+    height: 100vh;
+    height: 100dvh;
+    min-height: 0;
+    overflow: hidden;
+    background: var(--bg-main);
+}
+
+/* MAIN PANEL */
+
+.main-panel {
+    flex: 1;
+    min-width: 0;
+    height: 100%;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+/* BUTTONS */
+
+button {
+    font-family: inherit;
+    cursor: pointer;
+}
+
+button:disabled {
+    cursor: not-allowed;
+}
+
+/* INPUTS */
+
+input,
+textarea {
+    font-family: inherit;
+}
+
+/* SCROLLBAR */
+
+* {
+    scrollbar-width: thin;
+    scrollbar-color: #344353 transparent;
+}
+
+*::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+}
+
+*::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+*::-webkit-scrollbar-thumb {
+    background: #344353;
+    border-radius: 20px;
+}
+
+*::-webkit-scrollbar-thumb:hover {
+    background: #526779;
+}
+
+/* SELECTION */
+
+::selection {
+    background: #285b5a;
+    color: white;
+}
+
+/* ANIMATIONS */
+
+@keyframes pulse {
+    0% {
+        box-shadow: 0 0 0 0 #d15a7066;
+    }
+
+    70% {
+        box-shadow: 0 0 0 9px transparent;
+    }
+
+    100% {
+        box-shadow: 0 0 0 0 transparent;
+    }
+}
+
+@keyframes typing {
+    from {
+        opacity: .3;
+        transform: translateY(0);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(-3px);
+    }
+}
