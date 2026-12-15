@@ -1,4 +1,4 @@
-# VoxAgent-AI
+# Ashvi-AI
 
 A voice-enabled AI agent with a planner/executor architecture, tool use (weather, files, web search), long-term memory (Mem0), MongoDB persistence, and a React frontend.
 
