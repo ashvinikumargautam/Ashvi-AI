@@ -47,23 +47,43 @@ from app.project_memory.router import router as project_router
 from app.usage.router import router as usage_router
 
 
+DEFAULT_VERCEL_ORIGIN_REGEX = r"^https://ashvi(-[a-z0-9-]+)?\.vercel\.app$"
+
+
+def _normalize_origin(raw: str) -> str:
+    cleaned = raw.strip().strip('"').strip("'").strip().rstrip("/")
+    if not cleaned or cleaned == "*":
+        return ""
+    if "://" not in cleaned:
+        cleaned = f"https://{cleaned}"
+    return cleaned
+
+
 def get_allowed_origins() -> list[str]:
     origins = {
         "http://localhost:5173",
         "http://127.0.0.1:5173",
     }
 
-    frontend_url = os.getenv("FRONTEND_URL", "").strip().rstrip("/")
+    frontend_url = _normalize_origin(os.getenv("FRONTEND_URL", ""))
     if frontend_url:
         origins.add(frontend_url)
 
     extra_origins = os.getenv("ALLOWED_ORIGINS", "")
     for origin in extra_origins.split(","):
-        cleaned = origin.strip().rstrip("/")
+        cleaned = _normalize_origin(origin)
         if cleaned:
             origins.add(cleaned)
 
     return sorted(origins)
+
+
+def get_cors_origin_regex() -> str | None:
+    raw = os.getenv("CORS_ORIGIN_REGEX")
+    if raw is None:
+        return DEFAULT_VERCEL_ORIGIN_REGEX
+    cleaned = raw.strip().strip('"').strip("'")
+    return cleaned or None
 
 
 # ==========================================
@@ -114,9 +134,13 @@ app = FastAPI(
 # CORS CONFIGURATION
 # ==========================================
 
+ALLOWED_ORIGINS = get_allowed_origins()
+CORS_ORIGIN_REGEX = get_cors_origin_regex()
+
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=get_allowed_origins(),
+    allow_origins=ALLOWED_ORIGINS,
+    allow_origin_regex=CORS_ORIGIN_REGEX,
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
