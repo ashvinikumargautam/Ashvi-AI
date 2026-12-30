@@ -22,8 +22,61 @@ export default function Login({ onLoginSuccess }) {
   const [confirmPassword, setConfirmPassword] = useState("");
 
   const [loading, setLoading] = useState(false);
+  const [demoLoading, setDemoLoading] = useState(false);
+  const [demoEnabled, setDemoEnabled] = useState(false);
+  const [serverWaking, setServerWaking] = useState(false);
   const [error, setError] = useState("");
   const [success, setSuccess] = useState("");
+
+  // Wake up free-tier backend early and detect whether demo login is enabled
+  useEffect(() => {
+    let active = true;
+    const timer = setTimeout(() => {
+      if (active) setServerWaking(true);
+    }, 3000);
+
+    API.get("/health", { timeout: 60000 })
+      .then((response) => {
+        if (!active) return;
+        setDemoEnabled(Boolean(response.data?.demo_login_enabled));
+      })
+      .catch(() => {
+        // Ignore silent warm-up failures; form actions will show concrete errors
+      })
+      .finally(() => {
+        clearTimeout(timer);
+        if (active) setServerWaking(false);
+      });
+
+    return () => {
+      active = false;
+      clearTimeout(timer);
+    };
+  }, []);
+
+  async function handleDemoLogin() {
+    setDemoLoading(true);
+    setError("");
+    setSuccess("");
+
+    try {
+      const response = await API.post("/api/auth/demo");
+      const { access_token, user } = response.data;
+
+      sessionStorage.setItem("access_token", access_token);
+      sessionStorage.setItem("user", JSON.stringify(user));
+
+      onLoginSuccess(user);
+    } catch (err) {
+      setError(
+        err.response?.data?.detail ||
+        err.message ||
+        "Demo login is currently unavailable."
+      );
+    } finally {
+      setDemoLoading(false);
+    }
+  }
 
   // EMAIL VERIFICATION
   useEffect(() => {
@@ -395,12 +448,23 @@ export default function Login({ onLoginSuccess }) {
         )}
 
 
+        {/* SERVER WAKE-UP NOTICE */}
+
+        {serverWaking && (
+
+          <div className="login-info">
+            Waking up the free-tier server — this may take up to 50 seconds on the first visit.
+          </div>
+
+        )}
+
+
         {/* SUBMIT */}
 
         <button
           type="submit"
           className="login-button"
-          disabled={loading}
+          disabled={loading || demoLoading}
         >
 
           {loading
@@ -414,6 +478,22 @@ export default function Login({ onLoginSuccess }) {
           }
 
         </button>
+
+
+        {/* DEMO LOGIN */}
+
+        {mode === "login" && demoEnabled && (
+
+          <button
+            type="button"
+            className="demo-button"
+            onClick={handleDemoLogin}
+            disabled={loading || demoLoading}
+          >
+            {demoLoading ? "Opening demo..." : "Try Demo Account (No Signup)"}
+          </button>
+
+        )}
 
 
         {/* NAVIGATION */}
@@ -621,13 +701,34 @@ export default function Login({ onLoginSuccess }) {
           cursor: pointer;
         }
 
-        .login-button:disabled {
+        .login-button:disabled,
+        .demo-button:disabled {
           opacity: 0.6;
           cursor: not-allowed;
         }
 
+        .demo-button {
+          width: 100%;
+          padding: 12px;
+          margin-top: 10px;
+
+          border: 1px solid #3c5d63;
+          border-radius: 9px;
+
+          background: #14262e;
+          color: #8be7df;
+
+          font-weight: 600;
+          cursor: pointer;
+        }
+
+        .demo-button:hover:not(:disabled) {
+          background: #1a333d;
+        }
+
         .login-error,
-        .login-success {
+        .login-success,
+        .login-info {
           padding: 10px;
           margin-bottom: 12px;
 
@@ -635,6 +736,12 @@ export default function Login({ onLoginSuccess }) {
 
           font-size: 12px;
           line-height: 1.5;
+        }
+
+        .login-info {
+          border: 1px solid #33546c;
+          background: #122536;
+          color: #a9d4f5;
         }
 
         .login-error {

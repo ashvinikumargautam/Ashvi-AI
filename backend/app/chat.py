@@ -7,10 +7,10 @@ from fastapi import APIRouter, Depends, HTTPException
 from pydantic import BaseModel, Field
 
 from app.auth.dependencies import get_current_user
-from app.database.mongodb import conversations_collection
+from app.database.mongodb import conversations_collection, users_collection
 
 from app.agent.planner import plan
-from app.agent.executor import execute
+from app.agent.executor import execute_with_tools
 from app.agent.response import generate_response
 
 from app.memory.mem0_manager import add_memory
@@ -134,6 +134,11 @@ async def chat(
 
             conversation_object_id = result.inserted_id
 
+            await users_collection.update_one(
+                {"_id": user_id},
+                {"$inc": {"total_conversations": 1}}
+            )
+
         conversation_id = str(conversation_object_id)
 
         # ==========================================
@@ -152,7 +157,7 @@ async def chat(
         # STEP 5: EXECUTE REQUIRED TOOLS
         # ==========================================
 
-        tool_result = await execute(steps)
+        tool_result, used_tools = await execute_with_tools(steps)
 
         # ==========================================
         # STEP 6: GENERATE FINAL RESPONSE
@@ -229,7 +234,8 @@ async def chat(
 
         return {
             "response": answer,
-            "conversation_id": conversation_id
+            "conversation_id": conversation_id,
+            "tool": ", ".join(used_tools) if used_tools else None
         }
 
     except HTTPException:

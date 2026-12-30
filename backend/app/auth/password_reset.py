@@ -4,11 +4,9 @@ import hashlib
 import logging
 
 from datetime import datetime, timedelta, timezone
-from email.message import EmailMessage
-
-import aiosmtplib
 
 from fastapi import APIRouter, HTTPException
+from app.auth.email_service import send_email
 from app.database.mongodb import users_collection
 from app.auth.schemas import (
     ForgotPasswordRequest,
@@ -34,15 +32,7 @@ async def send_reset_email(email: str, token: str):
 
     reset_link = f"{frontend_url}/?reset_token={token}"
 
-    message = EmailMessage()
-
-    message["From"] = os.getenv("SMTP_FROM")
-    message["To"] = email
-    message["Subject"] = "Reset your Ashvi AI password"
-
-    message.set_content(
-        f"""
-Hello,
+    body = f"""Hello,
 
 We received a request to reset your Ashvi AI password.
 
@@ -56,15 +46,11 @@ If you did not request this, please ignore this email.
 
 Ashvi AI Team
 """
-    )
 
-    await aiosmtplib.send(
-        message,
-        hostname=os.getenv("SMTP_HOST"),
-        port=int(os.getenv("SMTP_PORT", "587")),
-        username=os.getenv("SMTP_USERNAME"),
-        password=os.getenv("SMTP_PASSWORD"),
-        start_tls=True
+    await send_email(
+        to_email=email,
+        subject="Reset your Ashvi AI password",
+        text_body=body,
     )
 
 

@@ -2,12 +2,10 @@ import os
 import hashlib
 import logging
 
-from datetime import datetime, timedelta, timezone
-from email.message import EmailMessage
-
-import aiosmtplib
+from datetime import datetime, timezone
 
 from fastapi import APIRouter, HTTPException
+from app.auth.email_service import send_email
 from app.database.mongodb import users_collection
 
 router = APIRouter(
@@ -33,15 +31,7 @@ async def send_verification_email(email: str, token: str):
         f"{frontend_url}/?verify_token={token}"
     )
 
-    message = EmailMessage()
-
-    message["From"] = os.getenv("SMTP_FROM")
-    message["To"] = email
-    message["Subject"] = "Verify your Ashvi AI account"
-
-    message.set_content(
-        f"""
-Hello,
+    body = f"""Hello,
 
 Thank you for registering with Ashvi AI.
 
@@ -55,15 +45,11 @@ If you did not create this account, please ignore this email.
 
 Ashvi AI Team
 """
-    )
 
-    await aiosmtplib.send(
-        message,
-        hostname=os.getenv("SMTP_HOST"),
-        port=int(os.getenv("SMTP_PORT", "587")),
-        username=os.getenv("SMTP_USERNAME"),
-        password=os.getenv("SMTP_PASSWORD"),
-        start_tls=True
+    await send_email(
+        to_email=email,
+        subject="Verify your Ashvi AI account",
+        text_body=body,
     )
 
 
