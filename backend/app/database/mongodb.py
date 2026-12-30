@@ -1,9 +1,11 @@
 import os
+from pathlib import Path
 
 from dotenv import load_dotenv
 from pymongo import AsyncMongoClient
 
-load_dotenv()
+BASE_DIR = Path(__file__).resolve().parents[2]
+load_dotenv(dotenv_path=BASE_DIR / ".env", override=False)
 
 MONGODB_URI = os.getenv("MONGODB_URI")
 DATABASE_NAME = os.getenv("DATABASE_NAME", "ashvi_ai")
@@ -92,6 +94,12 @@ async def connect_db():
 # ==========================================
 # CLOSE DATABASE
 # ==========================================
+
+async def ping_db() -> bool:
+
+    await client.admin.command("ping")
+    return True
+
 
 async def close_db():
 

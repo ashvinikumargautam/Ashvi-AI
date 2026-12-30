@@ -75,7 +75,30 @@ def get_user_id(current_user: dict) -> str:
 # PROJECT PATH VALIDATION
 # ==========================================
 
+def _env_flag(name: str, default: bool = False) -> bool:
+    raw = os.getenv(name)
+    if raw is None or not raw.strip():
+        return default
+    return raw.strip().lower() in {"1", "true", "yes", "on"}
+
+
+def _split_project_roots(configured_roots: str) -> list[str]:
+    # Support ';' (Windows) as well as os.pathsep (':' on Linux/macOS)
+    separator = ";" if ";" in configured_roots else os.pathsep
+    return [
+        root.strip()
+        for root in configured_roots.split(separator)
+        if root.strip()
+    ]
+
+
 def validate_project_path(project_path: str) -> str:
+
+    if not _env_flag("ENABLE_PROJECT_SCAN", default=True):
+        raise HTTPException(
+            status_code=403,
+            detail="Server-side directory scanning is disabled in hosted mode."
+        )
 
     try:
         resolved_path = Path(project_path).expanduser().resolve()
@@ -93,7 +116,8 @@ def validate_project_path(project_path: str) -> str:
 
     # Restrict scanning to explicitly configured roots.
     # Example .env:
-    # ASHVI_ALLOWED_PROJECT_ROOTS=D:\PROJECTS
+    #   Windows: ASHVI_ALLOWED_PROJECT_ROOTS=D:\PROJECTS
+    #   Linux:   ASHVI_ALLOWED_PROJECT_ROOTS=/home/user/projects
 
     configured_roots = os.getenv(
         "ASHVI_ALLOWED_PROJECT_ROOTS",
@@ -107,9 +131,8 @@ def validate_project_path(project_path: str) -> str:
         )
 
     allowed_roots = [
-        Path(root.strip()).expanduser().resolve()
-        for root in configured_roots.split(";")
-        if root.strip()
+        Path(root).expanduser().resolve()
+        for root in _split_project_roots(configured_roots)
     ]
 
     is_allowed = any(
@@ -315,6 +338,13 @@ async def analyze_file_impact(
         raise HTTPException(
             status_code=400,
             detail=str(error)
+        )
+
+    except RuntimeError as error:
+        logger.warning("Neo4j unavailable during impact analysis: %s", error)
+        raise HTTPException(
+            status_code=503,
+            detail="Graph database (Neo4j) is currently unavailable or paused. Please resume Neo4j Aura and try again."
         )
 
     except Exception:

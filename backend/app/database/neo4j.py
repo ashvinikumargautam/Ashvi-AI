@@ -1,7 +1,12 @@
 import os
 import logging
+from pathlib import Path
 
+from dotenv import load_dotenv
 from neo4j import AsyncGraphDatabase
+
+BASE_DIR = Path(__file__).resolve().parents[2]
+load_dotenv(dotenv_path=BASE_DIR / ".env", override=False)
 
 logger = logging.getLogger(__name__)
 
@@ -112,3 +117,8 @@ def get_neo4j_driver():
 def get_neo4j_database():
 
     return NEO4J_DATABASE
+
+
+def is_neo4j_connected() -> bool:
+
+    return neo4j_driver is not None
