@@ -1,24 +1,22 @@
-import os
 import json
 import logging
+import re
 
 from typing import Any
 
-from openai import AsyncOpenAI
-from dotenv import load_dotenv
-
+from app.agent.llm_client import chat_completion
 from app.agent.prompts import PLANNER_PROMPT
 from app.usage.token_tracker import record_token_usage
 
-load_dotenv()
-
 logger = logging.getLogger(__name__)
 
-client = AsyncOpenAI(
-    api_key=os.getenv("OPENAI_API_KEY")
-)
 
-MODEL = os.getenv("OPENAI_MODEL", "gpt-5.4-nano")
+def _strip_json_fences(text: str) -> str:
+    cleaned = text.strip()
+    if cleaned.startswith("```"):
+        cleaned = re.sub(r"^```(?:json)?\s*", "", cleaned)
+        cleaned = re.sub(r"\s*```$", "", cleaned)
+    return cleaned.strip()
 
 
 async def plan(
@@ -67,10 +65,9 @@ async def plan(
     })
 
     try:
-        response = await client.chat.completions.create(
-            model=MODEL,
+        response, used_model, _ = await chat_completion(
             messages=messages,
-            response_format={"type": "json_object"}
+            response_format={"type": "json_object"},
         )
 
         # ==========================================
@@ -83,7 +80,7 @@ async def plan(
 
             cached_tokens = 0
 
-            if usage.prompt_tokens_details:
+            if getattr(usage, "prompt_tokens_details", None):
                 cached_tokens = (
                     usage.prompt_tokens_details.cached_tokens or 0
                 )
@@ -91,9 +88,9 @@ async def plan(
             await record_token_usage(
                 user_id=user_id,
                 conversation_id=conversation_id,
-                model=MODEL,
-                input_tokens=usage.prompt_tokens,
-                output_tokens=usage.completion_tokens,
+                model=used_model,
+                input_tokens=usage.prompt_tokens or 0,
+                output_tokens=usage.completion_tokens or 0,
                 cached_input_tokens=cached_tokens,
                 request_type="planner"
             )
@@ -103,7 +100,7 @@ async def plan(
         if not result:
             raise ValueError("Empty planner response")
 
-        data = json.loads(result)
+        data = json.loads(_strip_json_fences(result))
 
         steps = data.get("steps", [])
 
