@@ -23,6 +23,7 @@ from app.auth.me import router as me_router
 from app.auth.password_reset import router as password_reset_router
 from app.auth.email_verification import router as email_verification_router
 from app.auth.demo import router as demo_router, is_demo_login_enabled
+from app.agent.llm_client import get_active_provider
 
 # ==========================================
 # DATABASE CONNECTIONS
@@ -180,6 +181,7 @@ async def health():
         "status": "ok",
         "demo_login_enabled": is_demo_login_enabled(),
         "neo4j_connected": is_neo4j_connected(),
+        "llm_provider": get_active_provider(),
     }
 
 

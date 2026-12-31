@@ -13,10 +13,31 @@ MODEL_PRICING = {
         "input": 0.20,
         "output": 1.25,
         "cached_input": 0.02,
-    }
+    },
+    # Google AI Studio free-tier models
+    "gemini-3.5-flash-lite": {
+        "input": 0.0,
+        "output": 0.0,
+        "cached_input": 0.0,
+    },
+    "gemini-3.8-flash": {
+        "input": 0.0,
+        "output": 0.0,
+        "cached_input": 0.0,
+    },
+    "gemini-helium": {
+        "input": 0.0,
+        "output": 0.0,
+        "cached_input": 0.0,
+    },
+    "gemini-3.1-flash-lite": {
+        "input": 0.0,
+        "output": 0.0,
+        "cached_input": 0.0,
+    },
 }
 
-DEFAULT_MODEL = os.getenv("OPENAI_MODEL", "gpt-5.4-nano")
+DEFAULT_MODEL = os.getenv("GEMINI_MODEL") or os.getenv("OPENAI_MODEL", "gpt-5.4-nano")
 
 
 def calculate_cost(

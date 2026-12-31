@@ -1,23 +1,12 @@
-import os
 import logging
 
 from typing import Any
 
-from openai import AsyncOpenAI
-from dotenv import load_dotenv
-
+from app.agent.llm_client import chat_completion
 from app.agent.prompts import SYSTEM_PROMPT
 from app.usage.token_tracker import record_token_usage
 
-load_dotenv()
-
 logger = logging.getLogger(__name__)
-
-client = AsyncOpenAI(
-    api_key=os.getenv("OPENAI_API_KEY")
-)
-
-MODEL = os.getenv("OPENAI_MODEL", "gpt-5.4-nano")
 
 
 async def generate_response(
@@ -87,8 +76,7 @@ Instructions:
     })
 
     try:
-        response = await client.chat.completions.create(
-            model=MODEL,
+        response, used_model, _ = await chat_completion(
             messages=messages
         )
 
@@ -102,7 +90,7 @@ Instructions:
 
             cached_tokens = 0
 
-            if usage.prompt_tokens_details:
+            if getattr(usage, "prompt_tokens_details", None):
                 cached_tokens = (
                     usage.prompt_tokens_details.cached_tokens or 0
                 )
@@ -110,9 +98,9 @@ Instructions:
             await record_token_usage(
                 user_id=user_id,
                 conversation_id=conversation_id,
-                model=MODEL,
-                input_tokens=usage.prompt_tokens,
-                output_tokens=usage.completion_tokens,
+                model=used_model,
+                input_tokens=usage.prompt_tokens or 0,
+                output_tokens=usage.completion_tokens or 0,
                 cached_input_tokens=cached_tokens,
                 request_type="response"
             )
@@ -120,7 +108,7 @@ Instructions:
         answer = response.choices[0].message.content
 
         if not answer:
-            raise ValueError("OpenAI returned an empty response")
+            raise ValueError("LLM returned an empty response")
 
         return answer.strip()
 
